@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>De Overcomers – Student Result</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff}
+.header{background:#c40000;color:#fff;padding:10px 16px;display:flex;align-items:center}
+.header img{height:50px;margin-right:12px}
+.site{margin-left:auto;font-size:12px}
+.container{padding:18px}
+h1{color:#8b0000;font-size:38px;margin:18px 0}
+table{width:100%;border-collapse:collapse}
+.info td{background:#cfeaea;border:1px solid #9cc;padding:8px;font-size:14px}
+.result th{background:#bfe3e3;border:1px solid #ccc;padding:8px;font-size:13px}
+.result td{border-bottom:1px solid #ccc;padding:10px;text-align:center;font-size:13px}
+.result td.subject{text-align:left;padding-left:12px}
+input{border:none;background:transparent;width:45px;text-align:center}
+input:focus{outline:none;background:#fff6cc}
+.small{font-size:11px}
+.footer{background:#c40000;height:28px;margin-top:20px}
+</style>
+<script>
+function grade(t){
+ if(t>=80) return "A";
+ if(t>=70) return "B+";
+ if(t>=60) return "B";
+ if(t>=50) return "C";
+ if(t>=45) return "D";
+ if(t>=40) return "E";
+ return "F";
+}
+function recalc(){
+ let rows=document.querySelectorAll(".row");
+ let sum=0;
+ rows.forEach(r=>{
+  let ca=+r.querySelector(".ca").value||0;
+  let ex=+r.querySelector(".ex").value||0;
+  let t=ca+ex;
+  r.querySelector(".total").innerText=t;
+  r.querySelector(".grade").innerText=grade(t);
+  sum+=t;
+ });
+ document.getElementById("obtained").innerText=sum;
+ document.getElementById("average").innerText=(sum/rows.length).toFixed(1);
+ document.getElementById("obtainable").innerText=rows.length*100;
+}
+window.onload=recalc;
+</script>
+</head>
+<body>
+
+<div class="header">
+<img src="logo.png" alt="De Overcomers Logo">
+<strong>DE OVERCOMERS' MODEL COLLEGE</strong>
+<div class="site">deovercommers.com</div>
+</div>
+
+<div class="container">
+<h1>Student's Result</h1>
+
+<table class="info">
+<tr>
+<td>Name: IBIYEMI OMOSUBOLA ADEKUNLE</td>
+<td>Class: SS1</td>
+<td>Term: 1st</td>
+<td>Session: 2025/2026</td>
+</tr>
+</table>
+
+<table class="result">
+<tr><th>Subject</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th><th>Class Avg</th></tr>
+
+<tr class="row"><td class="subject">GENERAL MATHEMATICS</td><td><input class="ca" value="31"></td><td><input class="ex" value="42"></td><td class="total"></td><td class="grade"></td><td>54.3</td></tr>
+<tr class="row"><td class="subject">ENGLISH</td><td><input class="ca" value="34"></td><td><input class="ex" value="47"></td><td class="total"></td><td class="grade"></td><td>55.0</td></tr>
+<tr class="row"><td class="subject">ECONOMICS</td><td><input class="ca" value="30"></td><td><input class="ex" value="45"></td><td class="total"></td><td class="grade"></td><td>29.3</td></tr>
+<tr class="row"><td class="subject">COMPUTER</td><td><input class="ca" value="32"></td><td><input class="ex" value="42"></td><td class="total"></td><td class="grade"></td><td>42.9</td></tr>
+<tr class="row"><td class="subject">CIVIC EDUCATION</td><td><input class="ca" value="35"></td><td><input class="ex" value="45"></td><td class="total"></td><td class="grade"></td><td>50.0</td></tr>
+<tr class="row"><td class="subject">GOVERNMENT</td><td><input class="ca" value="31"></td><td><input class="ex" value="43"></td><td class="total"></td><td class="grade"></td><td>22.0</td></tr>
+<tr class="row"><td class="subject">I.C.T</td><td><input class="ca" value="13"></td><td><input class="ex" value="55"></td><td class="total"></td><td class="grade"></td><td>44.3</td></tr>
+<tr class="row"><td class="subject">ACCOUNT</td><td><input class="ca" value="36"></td><td><input class="ex" value="42"></td><td class="total"></td><td class="grade"></td><td>5.1</td></tr>
+<tr class="row"><td class="subject">COMMERCE</td><td><input class="ca" value="33"></td><td><input class="ex" value="48"></td><td class="total"></td><td class="grade"></td><td>5.6</td></tr>
+</table>
+
+<p><strong>Student Average:</strong> <span id="average"></span></p>
+<p><strong>Total Obtainable:</strong> <span id="obtainable"></span></p>
+<p><strong>Total Obtained:</strong> <span id="obtained"></span></p>
+
+<p class="small">Grading: A 80–100 | B+ 70–79.9 | B 60–69.9 | C 50–59.9 | D 45–49.9 | E 40–44.9 | F 0–39.9</p>
+<p class="small">9, Olaniyi Toki Street, Onikokoro, off Akobo Ojuirin, Ibadan</p>
+
+<div class="footer"></div>
+</div>
+</body>
+</html>
